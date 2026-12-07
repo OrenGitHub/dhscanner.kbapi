@@ -31,6 +31,7 @@ data Sink
    | SSRF
    | SQL
    | DBWrite
+   | DBRead
    | Import
    deriving ( Show, Eq, Ord, Generic, ToJSON, FromJSON )
 
