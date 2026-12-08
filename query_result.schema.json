@@ -810,6 +810,7 @@
                     "SSRF",
                     "SQL",
                     "DBWrite",
+                    "DBRead",
                     "Import"
                 ],
                 "type": "string"
