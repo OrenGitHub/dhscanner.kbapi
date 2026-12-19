@@ -28,7 +28,7 @@ description:
     fundamental modifications to the structure or specification
     of code facts.
 
-version:            3.2.0
+version:            4.0.0
 license:            GPL-3.0-only
 license-file:       LICENSE
 author:             OrenGitHub
@@ -57,6 +57,7 @@ library
         WithDataFlowPath,
         WithSanitizers,
         WithDBReads,
+        WithStoredInputReaders,
         QueryError
 
     build-depends:

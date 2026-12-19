@@ -20,7 +20,7 @@ import Common
 --   'endpoint' itself contains ), at most 'maxNumMatches' of them.
 --
 -- * 'model' and 'column' are spelled as a 'WithDataFlowPath.DBWriteDataFlowPath'
---   reports them : ask this query on an endpoint after another endpoint
+--   reports them ( one of its 'WithDataFlowPath.dbColumns' ) : ask this query on an endpoint after another endpoint
 --   was found to store user input in that column ( stored, or second
 --   order, taint ).
 --

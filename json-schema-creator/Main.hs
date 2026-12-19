@@ -32,6 +32,7 @@ import qualified WithComments
 import qualified WithDataFlowPath
 import qualified WithSanitizers
 import qualified WithDBReads
+import qualified WithStoredInputReaders
 import qualified QueryError
 
 -- every query module names its type Features : qualify the schema name
@@ -84,6 +85,7 @@ instance ToSchema WithDataFlowPath.Features where declareNamedSchema = genericDe
 instance ToSchema WithDataFlowPath.Content where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithDataFlowPath")
 instance ToSchema WithDataFlowPath.PlainDataFlowContent
 instance ToSchema WithDataFlowPath.DBWriteDataFlowContent
+instance ToSchema WithDataFlowPath.DBColumn
 
 instance ToSchema WithSanitizers.Features where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithSanitizers")
 instance ToSchema WithSanitizers.Content where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithSanitizers")
@@ -95,6 +97,10 @@ instance ToSchema WithDBReads.Features where declareNamedSchema = genericDeclare
 instance ToSchema WithDBReads.Content where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithDBReads")
 instance ToSchema WithDBReads.Match where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithDBReads")
 instance ToSchema WithDBReads.DBRead
+
+instance ToSchema WithStoredInputReaders.Features where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithStoredInputReaders")
+instance ToSchema WithStoredInputReaders.Content where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithStoredInputReaders")
+instance ToSchema WithStoredInputReaders.Match where declareNamedSchema = genericDeclareNamedSchema (qualifiedAs "WithStoredInputReaders")
 
 instance ToSchema QueryError.QueryError
 instance ToSchema QueryError.TimeoutContent

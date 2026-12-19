@@ -55,6 +55,7 @@ import qualified WithConstStrings
 import qualified WithComments
 import qualified WithSanitizers
 import qualified WithDBReads
+import qualified WithStoredInputReaders
 
 data Query
    = SelectHttpHandlers WithHttpHandlers.Features
@@ -64,6 +65,7 @@ data Query
    | SelectComments WithComments.Features
    | SelectSanitizers WithSanitizers.Features
    | SelectDBReads WithDBReads.Features
+   | SelectStoredInputReaders WithStoredInputReaders.Features
    deriving ( Show, Eq, Ord, Generic, ToJSON, FromJSON )
 
 data QueryResult
@@ -74,4 +76,5 @@ data QueryResult
    | FoundDataFlowPath WithDataFlowPath.Content
    | FoundSanitizers WithSanitizers.Content
    | FoundDBReads WithDBReads.Content
+   | FoundStoredInputReaders WithStoredInputReaders.Content
    deriving ( Show, Eq, Ord, Generic, ToJSON, FromJSON )
