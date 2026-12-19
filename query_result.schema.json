@@ -132,6 +132,21 @@
                 ],
                 "type": "object"
             },
+            "DBColumn": {
+                "properties": {
+                    "column": {
+                        "$ref": "#/components/schemas/Column"
+                    },
+                    "model": {
+                        "$ref": "#/components/schemas/Model"
+                    }
+                },
+                "required": [
+                    "model",
+                    "column"
+                ],
+                "type": "object"
+            },
             "DBRead": {
                 "properties": {
                     "colEnd": {
@@ -169,22 +184,21 @@
             },
             "DBWriteDataFlowContent": {
                 "properties": {
-                    "column": {
-                        "$ref": "#/components/schemas/Column"
+                    "dbColumns": {
+                        "items": {
+                            "$ref": "#/components/schemas/DBColumn"
+                        },
+                        "type": "array"
                     },
                     "dbWriteDataFlowPath": {
                         "items": {
                             "$ref": "#/components/schemas/Location"
                         },
                         "type": "array"
-                    },
-                    "model": {
-                        "$ref": "#/components/schemas/Model"
                     }
                 },
                 "required": [
-                    "model",
-                    "column",
+                    "dbColumns",
                     "dbWriteDataFlowPath"
                 ],
                 "type": "object"
@@ -599,6 +613,25 @@
                             "contents"
                         ],
                         "title": "FoundDBReads",
+                        "type": "object"
+                    },
+                    {
+                        "properties": {
+                            "contents": {
+                                "$ref": "#/components/schemas/WithStoredInputReaders.Content"
+                            },
+                            "tag": {
+                                "enum": [
+                                    "FoundStoredInputReaders"
+                                ],
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "tag",
+                            "contents"
+                        ],
+                        "title": "FoundStoredInputReaders",
                         "type": "object"
                     }
                 ]
@@ -1180,6 +1213,60 @@
                     "matches"
                 ],
                 "type": "object"
+            },
+            "WithStoredInputReaders.Content": {
+                "properties": {
+                    "matches": {
+                        "items": {
+                            "$ref": "#/components/schemas/WithStoredInputReaders.Match"
+                        },
+                        "type": "array"
+                    },
+                    "total": {
+                        "maximum": 1.8446744073709551615e19,
+                        "minimum": 0,
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "total",
+                    "matches"
+                ],
+                "type": "object"
+            },
+            "WithStoredInputReaders.Match": {
+                "properties": {
+                    "dbColumn": {
+                        "$ref": "#/components/schemas/DBColumn"
+                    },
+                    "dbRead": {
+                        "$ref": "#/components/schemas/Location"
+                    },
+                    "endpoint": {
+                        "$ref": "#/components/schemas/Location"
+                    },
+                    "endpointToDBRead": {
+                        "items": {
+                            "$ref": "#/components/schemas/Location"
+                        },
+                        "type": "array"
+                    },
+                    "sink": {
+                        "$ref": "#/components/schemas/Location"
+                    },
+                    "sinkKind": {
+                        "$ref": "#/components/schemas/Sink"
+                    }
+                },
+                "required": [
+                    "endpoint",
+                    "dbColumn",
+                    "dbRead",
+                    "sink",
+                    "sinkKind",
+                    "endpointToDBRead"
+                ],
+                "type": "object"
             }
         }
     },
@@ -1315,6 +1402,25 @@
                 "contents"
             ],
             "title": "FoundDBReads",
+            "type": "object"
+        },
+        {
+            "properties": {
+                "contents": {
+                    "$ref": "#/components/schemas/WithStoredInputReaders.Content"
+                },
+                "tag": {
+                    "enum": [
+                        "FoundStoredInputReaders"
+                    ],
+                    "type": "string"
+                }
+            },
+            "required": [
+                "tag",
+                "contents"
+            ],
+            "title": "FoundStoredInputReaders",
             "type": "object"
         }
     ]

@@ -11,6 +11,21 @@
             "Column": {
                 "type": "string"
             },
+            "DBColumn": {
+                "properties": {
+                    "column": {
+                        "$ref": "#/components/schemas/Column"
+                    },
+                    "model": {
+                        "$ref": "#/components/schemas/Model"
+                    }
+                },
+                "required": [
+                    "model",
+                    "column"
+                ],
+                "type": "object"
+            },
             "HttpVerb": {
                 "enum": [
                     "Get",
@@ -193,6 +208,25 @@
                             "contents"
                         ],
                         "title": "SelectDBReads",
+                        "type": "object"
+                    },
+                    {
+                        "properties": {
+                            "contents": {
+                                "$ref": "#/components/schemas/WithStoredInputReaders.Features"
+                            },
+                            "tag": {
+                                "enum": [
+                                    "SelectStoredInputReaders"
+                                ],
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "tag",
+                            "contents"
+                        ],
+                        "title": "SelectStoredInputReaders",
                         "type": "object"
                     }
                 ]
@@ -393,6 +427,32 @@
                     "maxNumSanitizers"
                 ],
                 "type": "object"
+            },
+            "WithStoredInputReaders.Features": {
+                "properties": {
+                    "dbColumns": {
+                        "items": {
+                            "$ref": "#/components/schemas/DBColumn"
+                        },
+                        "type": "array"
+                    },
+                    "maxNumInterProceduralHops": {
+                        "maximum": 1.8446744073709551615e19,
+                        "minimum": 0,
+                        "type": "integer"
+                    },
+                    "maxNumMatches": {
+                        "maximum": 1.8446744073709551615e19,
+                        "minimum": 0,
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "dbColumns",
+                    "maxNumInterProceduralHops",
+                    "maxNumMatches"
+                ],
+                "type": "object"
             }
         }
     },
@@ -528,6 +588,25 @@
                 "contents"
             ],
             "title": "SelectDBReads",
+            "type": "object"
+        },
+        {
+            "properties": {
+                "contents": {
+                    "$ref": "#/components/schemas/WithStoredInputReaders.Features"
+                },
+                "tag": {
+                    "enum": [
+                        "SelectStoredInputReaders"
+                    ],
+                    "type": "string"
+                }
+            },
+            "required": [
+                "tag",
+                "contents"
+            ],
+            "title": "SelectStoredInputReaders",
             "type": "object"
         }
     ]
