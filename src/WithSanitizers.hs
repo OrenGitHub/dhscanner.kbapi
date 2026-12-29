@@ -29,9 +29,10 @@ data Content
      }
      deriving ( Show, Eq, Ord, Generic, ToJSON, FromJSON )
 
--- | One constructor per gadget kind ; tagged in JSON even while it is the only one
+-- | One constructor per gadget kind ; tagged in JSON
 data Sanitizer
    = TopLevelIfThenElse IfThenElse
+   | AccessCheck AccessCheckCall
    deriving ( Show, Eq, Ord, Generic )
 
 instance ToJSON Sanitizer where
@@ -49,6 +50,18 @@ data IfThenElse
          userInputFlow :: [ FlowStep ],
          thenPart :: [ PartCall ],
          elsePart :: [ PartCall ]
+     }
+     deriving ( Show, Eq, Ord, Generic, ToJSON, FromJSON )
+
+-- | A call that checks the caller may use the records the user input picks
+-- ( their ids are among its args ) : the db sink reads or writes only those.
+-- The user input reaches the check, not necessarily before the sink
+data AccessCheckCall
+   = AccessCheckCall
+     {
+         check :: PartCall,
+         checkArgIndex :: Word,
+         checkFlow :: [ FlowStep ]
      }
      deriving ( Show, Eq, Ord, Generic, ToJSON, FromJSON )
 

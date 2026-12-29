@@ -33,6 +33,7 @@ data Sink
    | DBWrite
    | DBRead
    | Import
+   | CommandExecution
    deriving ( Show, Eq, Ord, Generic, ToJSON, FromJSON )
 
 data Content
