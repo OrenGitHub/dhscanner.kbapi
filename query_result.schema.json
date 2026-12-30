@@ -844,7 +844,8 @@
                     "SQL",
                     "DBWrite",
                     "DBRead",
-                    "Import"
+                    "Import",
+                    "CommandExecution"
                 ],
                 "type": "string"
             },
